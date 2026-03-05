@@ -1,0 +1,11 @@
+﻿@model Cubo
+
+<div class="container">
+    <div class="card w-25 m-2 p-3" style="background-color: lightblue">
+        <img src="~/images/@Model.Imagen" style="width: 70px" />
+        <h4>@Model.Nombre @Model.Modelo</h4>
+        <p>Precio: @Model.Precio €</p>
+    </div>
+
+    <a asp-action="Index">Volver</a>
+</div>

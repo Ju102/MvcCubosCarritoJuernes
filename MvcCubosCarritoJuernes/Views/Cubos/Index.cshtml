@@ -1,0 +1,40 @@
+﻿@model List<Cubo>
+@{
+    List<Cubo> favCubos = memoryCache.Get<List<Cubo>>("favoritos");
+}
+
+<div class="container">
+    <h2>Compra de Cubos</h2>
+    <a asp-action="Carrito">Ver Carrito</a>
+    <a asp-action="Favoritos">Ver Favoritos</a>
+    <div class="row">
+        @foreach (Cubo cubo in Model)
+        {
+            <div class="card w-25 m-2 p-3" style="background-color: lightblue">
+                <img src="~/images/@cubo.Imagen" style="width: 70px" />
+                <h4>@cubo.Nombre @cubo.Modelo</h4>
+                <p>Precio: @cubo.Precio €</p>
+                <div class="d-inline">
+                    <a class="btn btn-success mt-2" asp-action="Index" asp-route-idcubo="@cubo.IdCubo">Almacenar</a>
+                    <a class="btn btn-warning mt-2" asp-action="Details" asp-route-idcubo="@cubo.IdCubo">Detalles</a>
+                    @if (favCubos != null)
+                    {
+                        Cubo favCubo = favCubos.Find(c => c.IdCubo == cubo.IdCubo);
+                        if (favCubo != null)
+                        {
+                            <button class="btn btn-danger mt-2" disabled asp-action="Index" asp-route-idfavorito="@cubo.IdCubo">Favorito</button>
+                        }
+                        else
+                        {
+                            <a class="btn btn-danger mt-2" asp-action="Index" asp-route-idfavorito="@cubo.IdCubo">Añadir a Favoritos</a>
+                        }
+                    }
+                    else
+                    {
+                        <a class="btn btn-danger mt-2" asp-action="Index" asp-route-idfavorito="@cubo.IdCubo">Añadir a Favoritos</a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

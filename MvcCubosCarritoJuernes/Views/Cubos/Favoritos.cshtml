@@ -1,0 +1,26 @@
+﻿@{
+    List<Cubo> favCubos = memoryCache.Get<List<Cubo>>("favoritos");
+}
+
+<div class="container">
+    <h2>Lista de Favoritos</h2>
+    @if (favCubos != null)
+    {
+        @foreach (Cubo cubo in favCubos)
+        {
+            <div class="card w-25 m-2 p-3 bg-danger-subtle">
+                <img src="~/images/@cubo.Imagen" style="width: 70px" />
+                <h4>@cubo.Nombre @cubo.Modelo</h4>
+                <h5>@cubo.Marca</h5>
+                <p>Precio: @cubo.Precio €</p>
+                <a class="btn btn-danger w-100 mt-2" asp-action="Favoritos" asp-route-ideliminar="@cubo.IdCubo">Eliminar</a>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="container my-4 py-3 text-center bg-danger-subtle text-danger border border-1 border-danger rounded-3">
+            <h5>No hay favoritos almacenados en Cache</h5>
+        </div>
+    }
+</div>

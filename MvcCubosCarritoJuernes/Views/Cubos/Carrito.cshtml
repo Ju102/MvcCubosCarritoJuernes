@@ -1,0 +1,27 @@
+﻿@model List<Cubo>
+
+<div class="container">
+    <h2>Carrito</h2>
+    @if (Model != null)
+    {
+        <div class="row">
+            @foreach (Cubo cubo in Model)
+            {
+                <div class="card w-25 m-2 p-3" style="background-color: lightblue">
+                    <img src="~/images/@cubo.Imagen" style="width: 70px" />
+                    <h4>@cubo.Nombre @cubo.Modelo</h4>
+                    <h5>@cubo.Marca</h5>
+                    <p>Precio: @cubo.Precio €</p>
+                    <a class="btn-outline-danger" asp-action="Carrito" asp-route-ideliminar="@cubo.IdCubo">Eliminar de Carrito</a>                    
+                </div>
+            }
+        </div>
+        <a class="btn btn-success" asp-action="Carrito" asp-route-comprar="1">Comprar</a>
+    }
+    else
+    {
+        <div class="container my-4 py-3 text-center bg-danger-subtle text-danger border border-1 border-danger rounded-3">
+            <h5>No hay productos en el Carrito.</h5>
+        </div>
+    }
+</div>
